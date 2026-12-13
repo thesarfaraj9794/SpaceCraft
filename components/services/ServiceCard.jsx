@@ -2,14 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import TiltCard from "@/components/ui/TiltCard";
 
 /** Image-led service card with a slow zoom, gold rule and reveal-on-hover copy. */
 export default function ServiceCard({ service, className, imageClassName, sizes, wide = false }) {
   return (
+    <TiltCard max={wide ? 3 : 6} className={className}>
     <Link
       href={`/services/${service.slug}`}
-      className={cn("group relative block overflow-hidden bg-ink text-white", className)}
+      className="group relative block overflow-hidden bg-ink text-white"
       aria-label={`${service.title}: explore service`}
+      data-cursor="Explore"
     >
       <div className={cn("relative w-full", imageClassName)}>
         <Image
@@ -51,5 +54,6 @@ export default function ServiceCard({ service, className, imageClassName, sizes,
         </div>
       </div>
     </Link>
+    </TiltCard>
   );
 }

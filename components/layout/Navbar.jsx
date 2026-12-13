@@ -7,6 +7,7 @@ import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { navLinks, siteConfig } from "@/config/site";
 import { getWhatsAppUrl, whatsappMessages } from "@/lib/whatsapp";
 import { cn, EASE } from "@/lib/utils";
+import { lockScroll } from "@/lib/scroll";
 import Logo from "@/components/ui/Logo";
 import Button from "@/components/ui/Button";
 import { InstagramIcon, FacebookIcon, LinkedInIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
@@ -43,12 +44,11 @@ export default function Navbar() {
   // Lock page scroll and enable Escape to close while the mobile menu is open.
   useEffect(() => {
     if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlock = lockScroll();
     const onKey = (e) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = previous;
+      unlock();
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -168,6 +168,7 @@ function MobileMenu({ onClose, active }) {
   return (
     <motion.div
       id="mobile-menu"
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
       aria-label="Site navigation"

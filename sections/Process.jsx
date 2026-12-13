@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
@@ -9,10 +9,50 @@ import { cn, EASE } from "@/lib/utils";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/motion";
+import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { scrollToTarget } from "@/lib/scroll";
 
 export default function Process() {
   const [active, setActive] = useState(0);
   const step = processSteps[active];
+  const pinRef = useRef(null);
+  const trigger = useRef(null);
+  const total = processSteps.length;
+
+  // Desktop: the step panel pins in place and scrolling walks through each step.
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add(`(min-width: 1024px) and (min-height: 700px) and ${MOTION_OK}`, () => {
+      trigger.current = ScrollTrigger.create({
+        trigger: pinRef.current,
+        start: "top top+=80",
+        end: () => `+=${window.innerHeight * 2.4}`,
+        pin: true,
+        anticipatePin: 1,
+        onUpdate: (self) => {
+          const i = Math.min(total - 1, Math.floor(self.progress * total));
+          setActive((prev) => (prev === i ? prev : i));
+          gsap.set("[data-process-progress]", { scaleX: self.progress });
+        },
+        snap: {
+          snapTo: (v) => (Math.min(total - 1, Math.floor(v * total)) + 0.5) / total,
+          duration: { min: 0.3, max: 0.8 },
+          delay: 0.15,
+          ease: "power2.inOut",
+        },
+      });
+      return () => {
+        trigger.current = null;
+      };
+    });
+    return () => mm.revert();
+  }, [total]);
+
+  const goTo = (i) => {
+    const st = trigger.current;
+    if (!st) return setActive(i);
+    scrollToTarget(st.start + ((i + 0.5) / total) * (st.end - st.start), { offset: 0, duration: 1.2 });
+  };
 
   return (
     <section id="process" aria-labelledby="process-title" className="bg-ivory py-24 sm:py-32 lg:py-40">
@@ -31,8 +71,10 @@ export default function Process() {
           </Reveal>
         </div>
 
+        <div className="mt-16 hidden lg:mt-20 lg:block">
+        <div ref={pinRef} className="bg-ivory pt-4">
         {/* Horizontal progress rail (desktop) */}
-        <div className="relative mt-16 hidden lg:mt-24 lg:block">
+        <div className="relative">
           <div className="absolute left-0 right-0 top-[22px] h-px bg-charcoal/15" />
           <motion.div
             className="absolute left-0 top-[22px] h-px bg-gold"
@@ -44,7 +86,7 @@ export default function Process() {
               <li key={s.number}>
                 <button
                   type="button"
-                  onClick={() => setActive(i)}
+                  onClick={() => goTo(i)}
                   aria-current={i === active ? "step" : undefined}
                   className="group flex w-full flex-col items-start text-left"
                 >
@@ -74,14 +116,14 @@ export default function Process() {
         </div>
 
         {/* Desktop detail panel */}
-        <div className="mt-16 hidden grid-cols-12 items-center gap-12 lg:grid">
-          <div className="relative col-span-7 aspect-[16/10] overflow-hidden bg-beige/40">
+        <div className="mt-12 hidden grid-cols-12 items-center gap-12 lg:grid">
+          <div className="relative col-span-7 aspect-[16/10] max-h-[48vh] w-full overflow-hidden bg-beige/40">
             <AnimatePresence initial={false}>
               <motion.div
                 key={step.image}
                 className="absolute inset-0"
-                initial={{ clipPath: "inset(0% 0% 0% 100%)" }}
-                animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+                initial={{ clipPath: "inset(0% 0% 0% 100%)", scale: 1.15 }}
+                animate={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
                 exit={{ opacity: 0.6 }}
                 transition={{ duration: 1.1, ease: EASE }}
               >
@@ -93,9 +135,10 @@ export default function Process() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={step.number}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
+                style={{ transformPerspective: 900 }}
+                initial={{ opacity: 0, y: 30, rotateX: -40 }}
+                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                exit={{ opacity: 0, y: -20, rotateX: 30 }}
                 transition={{ duration: 0.6, ease: EASE }}
               >
                 <span className="block font-serif text-[5.5rem] italic leading-none text-gold/35">{step.number}</span>
@@ -108,7 +151,7 @@ export default function Process() {
                 <button
                   key={s.number}
                   type="button"
-                  onClick={() => setActive(i)}
+                  onClick={() => goTo(i)}
                   aria-label={`Show step ${s.number}: ${s.title}`}
                   className="py-3"
                 >
@@ -122,6 +165,12 @@ export default function Process() {
               ))}
             </div>
           </div>
+        </div>
+
+        <div className="mt-8 h-px w-full bg-charcoal/10">
+          <span data-process-progress className="block h-px w-full origin-left scale-x-0 bg-gold" />
+        </div>
+        </div>
         </div>
 
         {/* Mobile / tablet: vertical accordion timeline */}

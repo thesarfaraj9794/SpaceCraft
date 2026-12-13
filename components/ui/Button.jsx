@@ -1,5 +1,9 @@
+"use client";
+
+import { useRef } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { useMagnetic } from "./useMagnetic";
 
 const base =
   "group relative inline-flex items-center justify-center gap-3 overflow-hidden whitespace-nowrap text-[0.72rem] font-medium uppercase tracking-[0.22em] transition-colors duration-500 ease-out disabled:pointer-events-none disabled:opacity-60";
@@ -27,28 +31,35 @@ const fills = {
 
 /**
  * Reusable button. Renders a Next.js Link for internal hrefs, an anchor for
- * external hrefs and a native button otherwise.
+ * external hrefs and a native button otherwise. Magnetic on mouse devices, with
+ * a liquid fill that rises from the bottom on hover.
  */
 export default function Button({
   href,
   variant = "gold",
   size = "md",
   external = false,
+  magnetic = true,
   className,
   children,
   ...props
 }) {
+  const ref = useRef(null);
+  useMagnetic(magnetic ? ref : { current: null }, { strength: 0.25, innerStrength: 0.12 });
+
   const classes = cn(base, sizes[size], variants[variant], className);
   const content = (
     <>
       <span
         aria-hidden="true"
         className={cn(
-          "absolute inset-0 origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100",
+          "absolute -inset-x-[15%] -bottom-[110%] top-full rounded-[50%] transition-[top,bottom,border-radius] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-bottom-[10%] group-hover:-top-[10%] group-hover:rounded-[0%]",
           fills[variant]
         )}
       />
-      <span className="relative z-10 inline-flex items-center gap-3">{children}</span>
+      <span data-magnetic-inner className="relative z-10 inline-flex items-center gap-3">
+        {children}
+      </span>
     </>
   );
 
@@ -57,6 +68,7 @@ export default function Button({
     if (isExternal) {
       return (
         <a
+          ref={ref}
           href={href}
           className={classes}
           {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -67,14 +79,14 @@ export default function Button({
       );
     }
     return (
-      <Link href={href} className={classes} {...props}>
+      <Link ref={ref} href={href} className={classes} {...props}>
         {content}
       </Link>
     );
   }
 
   return (
-    <button className={classes} type={props.type ?? "button"} {...props}>
+    <button ref={ref} className={classes} type={props.type ?? "button"} {...props}>
       {content}
     </button>
   );

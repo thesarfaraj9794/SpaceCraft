@@ -3,6 +3,7 @@ import { whyChooseUs } from "@/data/content";
 import { images } from "@/data/images";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { Reveal, RevealImage, Stagger, StaggerItem } from "@/components/ui/motion";
+import TiltCard from "@/components/ui/TiltCard";
 
 const icons = {
   pen: PenTool,
@@ -51,19 +52,25 @@ export default function WhyChooseUs() {
           {whyChooseUs.map((item, i) => {
             const Icon = icons[item.icon];
             return (
-              <StaggerItem
-                key={item.title}
-                className="group relative bg-ink p-8 transition-colors duration-700 hover:bg-[#262724] sm:p-10 lg:min-h-[300px]"
-              >
+              <StaggerItem key={item.title} className="relative bg-ink hover:z-10">
+                <TiltCard
+                  max={7}
+                  glare={false}
+                  spotlight
+                  scale={1.03}
+                  className="h-full"
+                  innerClassName="group bg-ink p-8 transition-colors duration-700 hover:bg-[#262724] hover:shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] sm:p-10 lg:min-h-[300px]"
+                >
                 <span className="absolute left-0 top-0 h-px w-0 bg-gold transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-full" />
-                <div className="flex items-center justify-between">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/35 text-gold transition-all duration-500 group-hover:border-gold group-hover:bg-gold group-hover:text-ink">
+                <div data-depth="40" className="relative flex items-center justify-between">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/35 text-gold transition-all duration-700 group-hover:rotate-[360deg] group-hover:border-gold group-hover:bg-gold group-hover:text-ink">
                     <Icon className="h-5 w-5" strokeWidth={1.1} />
                   </span>
-                  <span className="font-serif text-lg italic text-white/25">0{i + 1}</span>
+                  <span className="font-serif text-lg italic text-white/25 transition-colors duration-500 group-hover:text-gold">0{i + 1}</span>
                 </div>
-                <h3 className="mt-10 font-serif text-[1.65rem] leading-tight">{item.title}</h3>
-                <p className="mt-4 text-sm leading-relaxed text-white/55">{item.text}</p>
+                <h3 data-depth="28" className="relative mt-10 font-serif text-[1.65rem] leading-tight">{item.title}</h3>
+                <p data-depth="16" className="relative mt-4 text-sm leading-relaxed text-white/55">{item.text}</p>
+                </TiltCard>
               </StaggerItem>
             );
           })}

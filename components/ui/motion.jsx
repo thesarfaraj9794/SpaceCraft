@@ -12,14 +12,18 @@ import {
 import Image from "next/image";
 import { cn, EASE } from "@/lib/utils";
 
-/** Fades and lifts its children into view once, when scrolled into the viewport. */
-export function Reveal({ children, delay = 0, y = 28, className, as = "div", amount = 0.25 }) {
+/**
+ * Fades, un-blurs and lifts its children into view once, when scrolled into the viewport.
+ * `tilt` adds a 3D swing-up (degrees of rotateX) for cards.
+ */
+export function Reveal({ children, delay = 0, y = 28, tilt = 0, className, as = "div", amount = 0.25 }) {
   const Component = motion[as] ?? motion.div;
   return (
     <Component
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      style={tilt ? { transformPerspective: 1200, transformOrigin: "50% 100%" } : undefined}
+      initial={{ opacity: 0, y, rotateX: tilt, filter: "blur(6px)" }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
       viewport={{ once: true, amount }}
       transition={{ duration: 1, ease: EASE, delay }}
     >
@@ -34,8 +38,14 @@ const staggerParent = {
 };
 
 const staggerChild = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
+  hidden: { opacity: 0, y: 24, filter: "blur(4px)" },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.9, ease: EASE },
+    transitionEnd: { filter: "none" },
+  },
 };
 
 /** Parent that staggers the entrance of its <StaggerItem> children. */
@@ -84,12 +94,16 @@ export function SplitText({ text, as = "span", className, delay = 0, stagger = 0
       variants={{ hidden: {}, show: { transition: { staggerChildren: stagger, delayChildren: delay } } }}
     >
       {words.map((word, i) => (
-        <span key={`${word}-${i}`} className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+        <span
+          key={`${word}-${i}`}
+          className="inline-block overflow-hidden pb-[0.12em] align-bottom"
+          style={{ perspective: 600 }}
+        >
           <motion.span
-            className="inline-block"
+            className="inline-block origin-bottom"
             variants={{
-              hidden: { y: "110%" },
-              show: { y: "0%", transition: { duration: 1.1, ease: EASE } },
+              hidden: { y: "110%", rotateX: -70, opacity: 0 },
+              show: { y: "0%", rotateX: 0, opacity: 1, transition: { duration: 1.2, ease: EASE } },
             }}
           >
             {word}

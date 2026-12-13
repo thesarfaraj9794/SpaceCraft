@@ -5,6 +5,7 @@ import { navLinks, siteConfig } from "@/config/site";
 import { services } from "@/data/services";
 import { getWhatsAppUrl, whatsappMessages } from "@/lib/whatsapp";
 import Logo from "@/components/ui/Logo";
+import FooterWordmark from "./FooterWordmark";
 import Button from "@/components/ui/Button";
 import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
 
@@ -56,7 +57,7 @@ export default async function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${siteConfig.name} on ${label}`}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors duration-300 hover:border-gold hover:text-gold"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all duration-500 hover:-translate-y-1 hover:rotate-[360deg] hover:border-gold hover:bg-gold hover:text-ink"
               >
                 <Icon />
               </a>
@@ -69,7 +70,7 @@ export default async function Footer() {
           <ul className="mt-6 space-y-3 text-sm text-white/65">
             {navLinks.map((link) => (
               <li key={link.id}>
-                <Link href={link.href} className="transition-colors hover:text-white">
+                <Link href={link.href} className="inline-block transition-all duration-300 hover:translate-x-1.5 hover:text-gold">
                   {link.label}
                 </Link>
               </li>
@@ -87,7 +88,7 @@ export default async function Footer() {
           <ul className="mt-6 space-y-3 text-sm text-white/65">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="transition-colors hover:text-white">
+                <Link href={`/services/${s.slug}`} className="inline-block transition-all duration-300 hover:translate-x-1.5 hover:text-gold">
                   {s.title}
                 </Link>
               </li>
@@ -148,12 +149,7 @@ export default async function Footer() {
         <p className="tracking-[0.2em] uppercase">Luxury Interior Design · {siteConfig.address.short}</p>
       </div>
 
-      <p
-        aria-hidden="true"
-        className="pointer-events-none relative select-none overflow-hidden whitespace-nowrap text-center font-serif text-[19vw] leading-[0.8] text-white/[0.035]"
-      >
-        {siteConfig.name}
-      </p>
+      <FooterWordmark text={siteConfig.name} />
     </footer>
   );
 }

@@ -45,6 +45,8 @@ export default function Services() {
                 key={service.slug}
                 delay={(i % 3) * 0.08}
                 amount={0.15}
+                tilt={14}
+                y={60}
                 className={[l.col, l.offset, l.wide ? "sm:col-span-2" : ""].join(" ")}
               >
                 <ServiceCard

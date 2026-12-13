@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { testimonials } from "@/data/content";
@@ -8,6 +8,8 @@ import { images } from "@/data/images";
 import { showTestimonialPlaceholderNotice } from "@/config/site";
 import { cn, EASE } from "@/lib/utils";
 import { Reveal, RevealImage } from "@/components/ui/motion";
+import TiltCard from "@/components/ui/TiltCard";
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 const AUTOPLAY_MS = 7000;
 
@@ -29,23 +31,48 @@ export default function Testimonials() {
   }, [paused, reduce, go, total, index]);
 
   const t = testimonials[index];
+  const root = useRef(null);
+
+  // The gold quote tile turns in 3D as the section scrolls past.
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap.fromTo(
+          "[data-quote-tile]",
+          { rotateY: -90, rotateZ: -12, transformPerspective: 600 },
+          {
+            rotateY: 0,
+            rotateZ: 0,
+            ease: "none",
+            scrollTrigger: { trigger: root.current, start: "top 85%", end: "center center", scrub: 1 },
+          }
+        );
+      });
+      return () => mm.revert();
+    },
+    { scope: root }
+  );
 
   return (
     <section
       id="testimonials"
+      ref={root}
       aria-labelledby="testimonials-title"
       className="relative overflow-hidden bg-white py-24 sm:py-32 lg:py-40"
     >
       <div className="container-luxe grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="relative lg:col-span-5">
-          <RevealImage
-            src={images.testimonials}
-            alt="Warm, layered living room with low sofa, timber coffee table and soft daylight"
-            className="aspect-[4/5] w-full sm:aspect-[16/10] lg:aspect-[4/5]"
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            parallax={6}
-          />
-          <div className="absolute -bottom-6 -right-2 flex h-24 w-24 items-center justify-center bg-gold text-white sm:-right-6 lg:h-28 lg:w-28">
+          <TiltCard max={5}>
+            <RevealImage
+              src={images.testimonials}
+              alt="Warm, layered living room with low sofa, timber coffee table and soft daylight"
+              className="aspect-[4/5] w-full sm:aspect-[16/10] lg:aspect-[4/5]"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              parallax={6}
+            />
+          </TiltCard>
+          <div data-quote-tile className="absolute -bottom-6 -right-2 z-10 flex h-24 w-24 items-center justify-center bg-gold text-white sm:-right-6 lg:h-28 lg:w-28">
             <Quote className="h-9 w-9" strokeWidth={1} />
           </div>
         </div>
@@ -74,9 +101,10 @@ export default function Testimonials() {
               <motion.figure
                 key={index}
                 custom={direction}
-                initial={{ opacity: 0, x: direction * 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: direction * -40 }}
+                style={{ transformPerspective: 1200 }}
+                initial={{ opacity: 0, x: direction * 60, rotateY: direction * -18, filter: "blur(8px)" }}
+                animate={{ opacity: 1, x: 0, rotateY: 0, filter: "blur(0px)" }}
+                exit={{ opacity: 0, x: direction * -60, rotateY: direction * 18, filter: "blur(8px)" }}
                 transition={{ duration: 0.7, ease: EASE }}
                 aria-live="polite"
               >

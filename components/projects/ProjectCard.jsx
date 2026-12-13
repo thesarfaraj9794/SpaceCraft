@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import TiltCard from "@/components/ui/TiltCard";
 
 /** Portfolio card: opens the project quick-view when activated. */
 export default function ProjectCard({ project, onOpen, ratio = "aspect-[4/5]", sizes, preload = false }) {
@@ -14,6 +15,7 @@ export default function ProjectCard({ project, onOpen, ratio = "aspect-[4/5]", s
         className="block w-full text-left"
         aria-label={`View project: ${project.title}`}
       >
+        <TiltCard max={6} data-cursor="View">
         <div className={cn("relative w-full overflow-hidden bg-beige/40", ratio)}>
           <Image
             src={project.cover}
@@ -27,12 +29,14 @@ export default function ProjectCard({ project, onOpen, ratio = "aspect-[4/5]", s
           <span className="absolute left-5 top-5 bg-ivory/95 px-3 py-1.5 text-[0.6rem] font-medium uppercase tracking-[0.22em] text-charcoal backdrop-blur">
             {project.category}
           </span>
-          <span className="absolute inset-0 flex items-center justify-center">
+          {/* Hidden when the custom cursor already shows a "View" label */}
+          <span className="absolute inset-0 flex items-center justify-center [.has-custom-cursor_&]:hidden">
             <span className="flex h-24 w-24 scale-75 items-center justify-center rounded-full bg-ivory/95 text-[0.62rem] font-medium uppercase tracking-[0.22em] text-charcoal opacity-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100">
               View
             </span>
           </span>
         </div>
+        </TiltCard>
 
         <div className="mt-5 flex items-start justify-between gap-6">
           <div>

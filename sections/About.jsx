@@ -4,6 +4,8 @@ import { stats } from "@/config/site";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/Button";
 import { AnimatedCounter, Parallax, Reveal, RevealImage, Stagger, StaggerItem } from "@/components/ui/motion";
+import ScrubText from "@/components/ui/ScrubText";
+import TiltCard from "@/components/ui/TiltCard";
 
 export default function About() {
   return (
@@ -11,13 +13,15 @@ export default function About() {
       <div className="container-luxe grid items-start gap-16 lg:grid-cols-12 lg:gap-10">
         {/* Imagery */}
         <div className="relative lg:col-span-6">
-          <RevealImage
-            src={images.about}
-            alt="Elegant living room with arched black-framed windows, timber ceiling beams and fireplace"
-            className="aspect-[4/5] w-full sm:aspect-[5/6] lg:w-[88%]"
-            sizes="(min-width: 1024px) 45vw, 100vw"
-            parallax={6}
-          />
+          <TiltCard max={5} className="w-full lg:w-[88%]">
+            <RevealImage
+              src={images.about}
+              alt="Elegant living room with arched black-framed windows, timber ceiling beams and fireplace"
+              className="aspect-[4/5] w-full sm:aspect-[5/6]"
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              parallax={6}
+            />
+          </TiltCard>
           <Parallax
             offset={50}
             className="absolute -bottom-12 right-0 hidden w-[42%] border-[10px] border-ivory sm:block lg:-bottom-16"
@@ -40,12 +44,10 @@ export default function About() {
             title="Designing Spaces. Defining Experiences."
             titleClassName="lg:text-[3.4rem]"
           />
-          <Reveal delay={0.1}>
-            <p className="mt-8 font-serif text-2xl leading-snug text-charcoal/90 sm:text-[1.7rem]">
-              We believe a truly luxurious interior is felt before it is seen: in the quality of light, the weight
-              of a door, the texture beneath your hand.
-            </p>
-          </Reveal>
+          <ScrubText
+            className="mt-8 font-serif text-2xl leading-snug text-charcoal sm:text-[1.7rem]"
+            text="We believe a truly luxurious interior is felt before it is seen: in the quality of light, the weight of a door, the texture beneath your hand."
+          />
           <Reveal delay={0.2}>
             <div className="mt-6 space-y-5 text-[0.98rem] leading-relaxed text-stone">
               <p>
@@ -63,8 +65,9 @@ export default function About() {
 
           <Stagger className="mt-12 grid gap-x-8 gap-y-7 sm:grid-cols-2" stagger={0.08}>
             {aboutHighlights.map((item) => (
-              <StaggerItem key={item.title} className="border-t border-charcoal/12 pt-5">
-                <h3 className="font-serif text-xl text-charcoal">{item.title}</h3>
+              <StaggerItem key={item.title} className="group relative border-t border-charcoal/12 pt-5">
+                <span className="absolute -top-px left-0 h-px w-0 bg-gold transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-full" />
+                <h3 className="font-serif text-xl text-charcoal transition-transform duration-500 group-hover:translate-x-1.5">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-stone">{item.text}</p>
               </StaggerItem>
             ))}
@@ -87,14 +90,15 @@ export default function About() {
             <StaggerItem
               key={stat.label}
               className={[
-                "flex flex-col-reverse gap-3 px-2 py-10 sm:px-8 lg:py-14",
+                "group relative flex flex-col-reverse gap-3 overflow-hidden px-2 py-10 sm:px-8 lg:py-14",
                 i % 2 === 1 ? "border-l border-charcoal/12" : "",
                 i >= 2 ? "border-t border-charcoal/12 lg:border-t-0" : "",
                 i === 2 ? "lg:border-l" : "",
               ].join(" ")}
             >
-              <dt className="text-[0.66rem] font-medium uppercase tracking-[0.22em] text-stone">{stat.label}</dt>
-              <dd className="font-serif text-5xl leading-none text-charcoal sm:text-6xl lg:text-7xl">
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0 bg-gold/10 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:h-full" />
+              <dt className="relative text-[0.66rem] font-medium uppercase tracking-[0.22em] text-stone">{stat.label}</dt>
+              <dd className="relative font-serif text-5xl leading-none text-charcoal transition-colors duration-500 group-hover:text-gold-deep sm:text-6xl lg:text-7xl">
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
               </dd>
             </StaggerItem>

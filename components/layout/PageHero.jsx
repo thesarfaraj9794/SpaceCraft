@@ -1,13 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Reveal, SplitText } from "@/components/ui/motion";
+import PageHeroImage from "./PageHeroImage";
 
 /** Dark image header used by inner pages (projects, services). */
 export default function PageHero({ eyebrow, title, intro, image, imageAlt, breadcrumbs = [], children }) {
   return (
     <section className="relative flex min-h-[78svh] items-end overflow-hidden bg-ink text-white">
-      <Image src={image} alt={imageAlt} fill preload sizes="100vw" className="object-cover" />
+      <PageHeroImage src={image} alt={imageAlt} />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/35" />
       <div className="container-luxe relative pb-16 pt-40 sm:pb-20 lg:pb-24">
         {breadcrumbs.length > 0 && (

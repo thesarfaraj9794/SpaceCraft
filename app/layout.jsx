@@ -6,6 +6,10 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import MotionProvider from "@/components/layout/MotionProvider";
+import SmoothScroll from "@/components/layout/SmoothScroll";
+import Preloader from "@/components/layout/Preloader";
+import CustomCursor from "@/components/layout/CustomCursor";
+import ScrollProgress from "@/components/layout/ScrollProgress";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -129,7 +133,14 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
+        <noscript>
+          <style>{"#preloader{display:none}"}</style>
+        </noscript>
         <MotionProvider>
+          <Preloader />
+          <SmoothScroll />
+          <ScrollProgress />
+          <CustomCursor />
           <Navbar />
           <main id="main">{children}</main>
           <Footer />

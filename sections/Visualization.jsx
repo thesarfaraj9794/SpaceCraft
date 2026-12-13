@@ -1,13 +1,13 @@
 "use client";
 
 import { ArrowRight, Box, ScanEye, Sparkles } from "lucide-react";
-import { images } from "@/data/images";
 import { visualizationFeatures } from "@/data/content";
 import { getWhatsAppUrl, whatsappMessages } from "@/lib/whatsapp";
 import { requestBooking } from "@/lib/utils";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
-import { Parallax, Reveal, RevealImage, Stagger, StaggerItem } from "@/components/ui/motion";
+import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
+import RoomStudio from "@/components/three/RoomStudio";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 
 const featureIcons = [Sparkles, ScanEye, Box];
@@ -19,45 +19,12 @@ export default function Visualization() {
       aria-labelledby="viz-title"
       className="grain relative overflow-hidden bg-ink py-24 text-white sm:py-32 lg:py-40"
     >
-      <div className="container-luxe relative grid items-center gap-20 lg:grid-cols-12 lg:gap-12">
-        {/* Layered composition */}
-        <div className="relative order-2 pb-16 lg:order-1 lg:col-span-7 lg:pb-24">
-          <RevealImage
-            src={images.visualization.main}
-            alt="Photorealistic 3D render of a living room with an orange sofa and gallery wall"
-            className="aspect-[4/3] w-[88%]"
-            sizes="(min-width: 1024px) 50vw, 90vw"
-            parallax={6}
-          />
-          <Parallax offset={70} className="absolute bottom-0 right-0 w-[48%]">
-            <RevealImage
-              src={images.visualization.secondary}
-              alt="3D visualisation of a dining room with green velvet chairs"
-              className="aspect-[4/5] w-full border-[8px] border-ink"
-              sizes="(min-width: 1024px) 26vw, 45vw"
-              delay={0.25}
-              direction="left"
-            />
-          </Parallax>
-          <Parallax offset={30} className="absolute -top-8 right-[6%] hidden w-[24%] sm:block">
-            <RevealImage
-              src={images.visualization.tertiary}
-              alt="Concept render of a console with arched mirror and rattan pendant"
-              className="aspect-square w-full border-[6px] border-ink"
-              sizes="15vw"
-              delay={0.45}
-            />
-          </Parallax>
-          <Reveal
-            delay={0.6}
-            className="absolute bottom-6 left-0 flex items-center gap-3 bg-ivory px-5 py-4 text-charcoal shadow-2xl sm:bottom-10"
-          >
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-wa-pulse absolute inline-flex h-full w-full rounded-full bg-gold" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-gold" />
-            </span>
-            <span className="text-[0.62rem] font-medium uppercase tracking-[0.22em]">Concept Render · Living Room</span>
-          </Reveal>
+      {/* Ambient glow */}
+      <div aria-hidden="true" className="pointer-events-none absolute left-[10%] top-1/3 h-[60vh] w-[60vh] rounded-full bg-gold/10 blur-[120px]" />
+      <div className="container-luxe relative grid items-center gap-16 lg:grid-cols-12 lg:gap-14">
+        {/* Interactive 3D room */}
+        <div className="relative order-2 lg:order-1 lg:col-span-7">
+          <RoomStudio />
         </div>
 
         {/* Copy */}
@@ -74,8 +41,10 @@ export default function Visualization() {
             {visualizationFeatures.map((f, i) => {
               const Icon = featureIcons[i % featureIcons.length];
               return (
-                <StaggerItem key={f.title} className="flex gap-5 border-t border-white/10 py-6">
-                  <Icon className="mt-1 h-5 w-5 shrink-0 text-gold" strokeWidth={1.1} />
+                <StaggerItem key={f.title} className="group flex gap-5 border-t border-white/10 py-6">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/30 text-gold transition-all duration-500 group-hover:rotate-[360deg] group-hover:border-gold group-hover:bg-gold group-hover:text-ink">
+                    <Icon className="h-[18px] w-[18px]" strokeWidth={1.1} />
+                  </span>
                   <div>
                     <h3 className="font-serif text-xl">{f.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-white/55">{f.text}</p>

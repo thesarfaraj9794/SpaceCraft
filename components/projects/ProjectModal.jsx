@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { getWhatsAppUrl, whatsappMessages } from "@/lib/whatsapp";
 import { cn, EASE } from "@/lib/utils";
+import { lockScroll } from "@/lib/scroll";
 import Button from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 
@@ -25,8 +26,7 @@ export default function ProjectModal({ project, onClose }) {
   );
 
   useEffect(() => {
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlock = lockScroll();
     const lastFocused = document.activeElement;
     closeRef.current?.focus();
 
@@ -37,7 +37,7 @@ export default function ProjectModal({ project, onClose }) {
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = previous;
+      unlock();
       window.removeEventListener("keydown", onKey);
       if (lastFocused instanceof HTMLElement) lastFocused.focus();
     };
@@ -47,6 +47,7 @@ export default function ProjectModal({ project, onClose }) {
 
   return (
     <motion.div
+      data-lenis-prevent
       className="fixed inset-0 z-[70] flex items-stretch justify-center bg-ink/80 backdrop-blur-sm lg:items-center lg:p-8"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
