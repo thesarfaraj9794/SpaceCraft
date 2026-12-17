@@ -192,6 +192,15 @@ html.has-custom-cursor canvas {
   }
 }
 
+@keyframes kenburns {
+  0% {
+    transform: scale(1.05) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.18) translate(-2%, -3%);
+  }
+}
+
 @keyframes wa-pulse {
   0% {
     transform: scale(1);
