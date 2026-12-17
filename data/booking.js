@@ -59,3 +59,27 @@ export const timeSlots = [
   "5:00 PM",
   "6:00 PM",
 ];
+
+/** Where the consultation takes place (mirrors the copy in the Booking section). */
+export const meetingOptions = [
+  { id: "property", label: "At my property", text: "We visit and assess your space" },
+  { id: "studio", label: "At the studio", text: "Explore materials and samples" },
+  { id: "online", label: "Online video call", text: "Meet from anywhere" },
+];
+
+/**
+ * Opening hours used by the date picker. Index = day of week (0 = Sunday).
+ * `lastSlot` is the latest bookable time; null means by appointment only.
+ */
+export const bookingHours = {
+  0: { lastSlot: null, note: "By appointment" },
+  6: { lastSlot: "4:00 PM", note: "10 AM – 5 PM" },
+};
+
+/** Steps of the booking wizard and the fields each one validates. */
+export const bookingSteps = [
+  { id: "project", title: "Your Project", fields: ["service", "propertyType"] },
+  { id: "details", title: "Space & Budget", fields: ["location", "budget", "details"] },
+  { id: "schedule", title: "Date & Time", fields: ["meeting", "date", "time"] },
+  { id: "contact", title: "Your Details", fields: ["fullName", "countryCode", "whatsapp", "email"] },
+];
