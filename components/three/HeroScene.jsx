@@ -3,6 +3,7 @@
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import HeroSlides from "./HeroSlides";
 
 const COUNT = 200;
 
@@ -89,19 +90,22 @@ function Dust() {
   );
 }
 
-/** Golden dust drifting through a shaft of light, rendered in WebGL above the hero photograph. */
-export default function HeroParticles({ active = true }) {
+/** Hero backdrop in WebGL: the liquid photo slideshow with golden dust drifting in front of it. */
+export default function HeroScene({ sources, index, active, still }) {
   return (
     <Canvas
       frameloop={active ? "always" : "never"}
       camera={{ position: [0, 0, 7], fov: 55 }}
-      dpr={[1, 1.6]}
-      gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}
-      eventSource={typeof document !== "undefined" ? document.body : undefined}
+      dpr={[1, 1.5]}
+      gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}
+      // Measure layout size: GSAP moves and scales the hero around the canvas.
+      resize={{ offsetSize: true }}
+      eventSource={document.body}
       eventPrefix="client"
       style={{ pointerEvents: "none" }}
     >
-      <Dust />
+      <HeroSlides sources={sources} index={index} still={still} />
+      {!still && <Dust />}
     </Canvas>
   );
 }

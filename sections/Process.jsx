@@ -59,7 +59,7 @@ export default function Process() {
       setActive(i);
       return;
     }
-    scrollToTarget(st.start + ((i + 0.5) / total) * (st.end - st.start), { offset: 0, duration: 1.2 });
+    scrollToTarget(st.start + ((i + 0.5) / total) * (st.end - st.start), { duration: 1.2 });
   };
 
   return (

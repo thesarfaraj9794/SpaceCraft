@@ -14,7 +14,8 @@ export default function ServiceCard({ service, className, imageClassName, sizes,
       aria-label={`${service.title}: explore service`}
       data-cursor="Explore"
     >
-      <div className={cn("relative w-full", imageClassName)}>
+      <div className={cn("relative w-full overflow-hidden", imageClassName)}>
+        <div data-service-image className="absolute inset-0">
         <Image
           src={service.image}
           alt={service.imageAlt}
@@ -22,6 +23,7 @@ export default function ServiceCard({ service, className, imageClassName, sizes,
           sizes={sizes}
           className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
         />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-ink/5 transition-opacity duration-700 group-hover:opacity-95" />
       </div>
 

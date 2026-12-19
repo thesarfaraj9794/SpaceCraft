@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { NAV_OFFSET, setLenis } from "@/lib/scroll";
+import { setLenis } from "@/lib/scroll";
 
 /**
  * Inertia-based smooth scrolling (Lenis) driven by GSAP's ticker, so that
@@ -19,7 +19,7 @@ export default function SmoothScroll() {
     const lenis = new Lenis({
       lerp: 0.085,
       wheelMultiplier: 0.95,
-      anchors: { offset: NAV_OFFSET, duration: 1.6 },
+      anchors: { duration: 1.6 },
       stopInertiaOnNavigate: true,
     });
     setLenis(lenis);
