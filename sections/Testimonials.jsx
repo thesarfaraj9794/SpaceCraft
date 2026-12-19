@@ -8,6 +8,7 @@ import { images } from "@/data/images";
 import { showTestimonialPlaceholderNotice } from "@/config/site";
 import { cn, EASE } from "@/lib/utils";
 import { Reveal, RevealImage } from "@/components/ui/motion";
+import QuoteReveal from "@/components/ui/QuoteReveal";
 import TiltCard from "@/components/ui/TiltCard";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
@@ -108,9 +109,7 @@ export default function Testimonials() {
                 transition={{ duration: 0.7, ease: EASE }}
                 aria-live="polite"
               >
-                <blockquote className="font-serif text-[1.75rem] leading-[1.3] text-charcoal sm:text-[2.2rem] lg:text-[2.5rem]">
-                  &ldquo;{t.quote}&rdquo;
-                </blockquote>
+                <QuoteReveal text={t.quote} className="font-serif text-[1.75rem] leading-[1.3] text-charcoal sm:text-[2.2rem] lg:text-[2.5rem]" />
                 <figcaption className="mt-10 flex items-center gap-5">
                   <span className="h-px w-12 bg-gold" />
                   <span>

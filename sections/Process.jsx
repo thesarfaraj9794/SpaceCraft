@@ -11,6 +11,7 @@ import Button from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/motion";
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { scrollToTarget } from "@/lib/scroll";
+import HouseBuilder from "@/components/three/HouseBuilder";
 
 export default function Process() {
   const [active, setActive] = useState(0);
@@ -18,6 +19,8 @@ export default function Process() {
   const pinRef = useRef(null);
   const trigger = useRef(null);
   const total = processSteps.length;
+  // How much of the 3D villa is built: step i is complete at i + 0.5.
+  const build = useRef(0.5);
 
   // Desktop: the step panel pins in place and scrolling walks through each step.
   useGSAP(() => {
@@ -31,6 +34,7 @@ export default function Process() {
         anticipatePin: 1,
         onUpdate: (self) => {
           const i = Math.min(total - 1, Math.floor(self.progress * total));
+          build.current = Math.min(total - 0.5, Math.max(0.5, self.progress * total));
           setActive((prev) => (prev === i ? prev : i));
           gsap.set("[data-process-progress]", { scaleX: self.progress });
         },
@@ -50,7 +54,11 @@ export default function Process() {
 
   const goTo = (i) => {
     const st = trigger.current;
-    if (!st) return setActive(i);
+    if (!st) {
+      build.current = i + 0.5;
+      setActive(i);
+      return;
+    }
     scrollToTarget(st.start + ((i + 0.5) / total) * (st.end - st.start), { offset: 0, duration: 1.2 });
   };
 
@@ -117,19 +125,8 @@ export default function Process() {
 
         {/* Desktop detail panel */}
         <div className="mt-12 hidden grid-cols-12 items-center gap-12 lg:grid">
-          <div className="relative col-span-7 aspect-[16/10] max-h-[48vh] w-full overflow-hidden bg-beige/40">
-            <AnimatePresence initial={false}>
-              <motion.div
-                key={step.image}
-                className="absolute inset-0"
-                initial={{ clipPath: "inset(0% 0% 0% 100%)", scale: 1.15 }}
-                animate={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
-                exit={{ opacity: 0.6 }}
-                transition={{ duration: 1.1, ease: EASE }}
-              >
-                <Image src={step.image} alt={step.imageAlt} fill sizes="58vw" className="object-cover" />
-              </motion.div>
-            </AnimatePresence>
+          <div className="col-span-7 h-[max(48vh,340px)]">
+            <HouseBuilder index={active} target={build} />
           </div>
           <div className="col-span-5">
             <AnimatePresence mode="wait">

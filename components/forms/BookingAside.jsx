@@ -17,7 +17,7 @@ function stepSummary(index, v) {
   if (!v) return "";
   if (index === 0) return [v.service, v.propertyType].filter(Boolean).join(" · ");
   if (index === 1) return [v.location, v.budget].filter(Boolean).join(" · ");
-  if (index === 2) return [v.meeting, v.date && formatDate(v.date).replace(/, \d{4}$/, ""), v.time].filter(Boolean).join(" · ");
+  if (index === 2) return [v.meeting, v.date && formatDate(v.date).replace(/ \d{4}$/, ""), v.time].filter(Boolean).join(" · ");
   return v.fullName?.trim() ?? "";
 }
 
