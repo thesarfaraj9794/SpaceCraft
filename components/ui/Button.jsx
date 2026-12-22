@@ -9,7 +9,7 @@ const base =
   "group relative inline-flex items-center justify-center gap-3 overflow-hidden whitespace-nowrap text-[0.72rem] font-medium uppercase tracking-[0.22em] transition-colors duration-500 ease-out disabled:pointer-events-none disabled:opacity-60";
 
 const sizes = {
-  md: "h-12 px-7",
+  md: "h-12 px-6",
   lg: "h-14 px-9",
   sm: "h-10 px-5 text-[0.66rem]",
 };
@@ -53,7 +53,7 @@ export default function Button({
       <span
         aria-hidden="true"
         className={cn(
-          "absolute -inset-x-[15%] -bottom-[110%] top-full rounded-[50%] transition-[top,bottom,border-radius] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-bottom-[10%] group-hover:-top-[10%] group-hover:rounded-[0%]",
+          "absolute -inset-x-[15%] -bottom-[110%] top-full rounded-[50%] transition-[top,bottom,border-radius] duration-800 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-bottom-[10%] group-hover:-top-[10%] group-hover:rounded-[0%]",
           fills[variant]
         )}
       />
