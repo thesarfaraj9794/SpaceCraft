@@ -9,7 +9,7 @@ const base =
   "group relative inline-flex items-center justify-center gap-3 overflow-hidden whitespace-nowrap text-[0.72rem] font-medium uppercase tracking-[0.22em] transition-colors duration-500 ease-out disabled:pointer-events-none disabled:opacity-60";
 
 const sizes = {
-  md: "h-12 px-6",
+  md: "h-12 px-8",
   lg: "h-14 px-9",
   sm: "h-10 px-5 text-[0.66rem]",
 };
@@ -45,7 +45,7 @@ export default function Button({
   ...props
 }) {
   const ref = useRef(null);
-  useMagnetic(magnetic ? ref : { current: null }, { strength: 0.25, innerStrength: 0.12 });
+  useMagnetic(magnetic ? ref : { current: null }, { strength: 0.25, innerStrength: 0.15 });
 
   const classes = cn(base, sizes[size], variants[variant], className);
   const content = (
